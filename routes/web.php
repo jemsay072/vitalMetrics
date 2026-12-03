@@ -21,7 +21,9 @@ use Illuminate\Support\Facades\Route;
 //     return view('dashboard');
 // })->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::redirect('/', '/login');
+// Route::redirect('/', '/login');
+
+Route::view('/', 'landing')->middleware('guest')->name('landing');
 
 Route::view('/no-access', 'components.errors.no-access')
     ->name('no-access');
